@@ -22,7 +22,6 @@ Bài tập nhóm môn **Cơ sở dữ liệu** và **Lập trình hướng đố
 7. [Gặp lỗi?](#gặp-lỗi)
 8. [Cấu trúc thư mục](#cấu-trúc-thư-mục)
 9. [Dành cho lập trình viên](#giao-diện-swing--gắn-màn-hình-của-mình-vào-mainframe)
-10. [Nhật ký cập nhật](#nhật-ký-cập-nhật)
 
 ## Yêu cầu
 - JDK 17 trở lên, Maven 3.8+ (IntelliJ/Eclipse/NetBeans đã có sẵn Maven)
