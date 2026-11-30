@@ -355,36 +355,4 @@ Màn hình tìm kiếm phim (`TimKiemSql`) dùng `STRING_AGG` để gộp tên t
 ### `fn_DoanhThu`
 `ThongKeDAO` dự kiến gọi `fn_DoanhThu(@TuNgay DATE, @DenNgay DATE)` trả về bảng doanh thu, chỉ tính `ThanhToan.TrangThai = 'THANH_CONG'`. Khánh chốt chữ ký hàm rồi cập nhật lại mục này.
 
-## Nhật ký cập nhật
 
-### Tài liệu báo cáo bổ sung
-- Chụp lại 15 màn hình ở chế độ JDBC (bỏ ảnh MOCK cũ có màn hình tạm "chưa có lớp DanhSachPhimPanel").
-- Thêm `docs/ERD_DatVeXemPhim_v2.drawio` và `docs/bao_cao/` (mô hình quan hệ, chuẩn hóa, ảnh kết quả SQL chạy thật).
-- Sửa hiển thị: ký tự 🎬, ✔, ⚠ và `──` hiện thành ô vuông (font Segoe UI không có) → bỏ/đổi sang ký tự có sẵn; nút ghế ở màn hình Phòng chiếu bị cắt thành "..." → giảm lề nút.
-
-### run.exe – chạy 1 chạm ở chế độ JDBC
-- `dong_goi_exe.ps1` giờ tạo `run.exe` ở thư mục gốc: 1 file, nhúng sẵn jar + script CSDL, tự tìm Java 17+.
-- `TuCauHinh`: thêm chế độ tự động (`-Ddatve.tudong=true`, `run.exe` bật sẵn) – không hỏi Yes/No, luôn cấu hình để chạy JDBC.
-
-### Rút gọn file (~580 → ~20 file)
-- Gom 105 file `.java` vào 9 file theo tầng (cùng package `com.nhom.datve`), 4 file test vào `KiemThuTest.java`. Code từng lớp giữ nguyên.
-- Gom `01_tao_bang.sql`, `02_du_lieu_mau.sql`, `03_procedure_trigger.sql` thành `tao_csdl.sql`; `04_truy_van.sql` → `truy_van.sql`.
-- `setup_ket_noi.ps1` gộp vào `tu_cau_hinh.ps1` (chạy không tham số = cấu hình cho Maven).
-- `database/README.md`, `db.properties.example` gộp vào README; 6 ảnh màn hình ghép thành `docs/anh_man_hinh.png`.
-- Xóa file build trong `target/`, `dist/` (tạo lại bằng `mvn package` / `dong_goi_exe.ps1`).
-
-### Thông báo chế độ chạy MOCK / JDBC
-- Thêm `util/CheDoChay.java`: lúc khởi động xác định chế độ, thử kết nối SQL Server 1 lần, in dòng thông báo ra console.
-- Thêm `Theme.nhanCheDo()`: nhãn xanh/vàng trên `LoginFrame` và `MainFrame` (thay chữ "dữ liệu giả" cũ chỉ hiện ở chế độ mock).
-- `Main.java`: hiện hộp cảnh báo khi đặt `app.mode=jdbc` nhưng không kết nối được.
-
-### File exe tự cấu hình JDBC
-- Thêm `dong_goi_exe.ps1`: build jar, bỏ `db.properties` ra khỏi jar, đóng gói bằng `jpackage` thành `dist\DatVeXemPhim\` (kèm Java).
-- Thêm `database/tu_cau_hinh.ps1`: bật SQL Server + TCP 1433 + SQL Server Authentication, tạo database nếu chưa có, tạo login `datve_exe`, ghi cấu hình vào `%APPDATA%\DatVeXemPhim\`.
-- Thêm `util/TuCauHinh.java`: khi chạy exe mà chưa cấu hình/không kết nối được thì hỏi người dùng và chạy script trên với quyền Admin.
-- `AppConfig`: bản exe đọc cấu hình ở `%APPDATA%\DatVeXemPhim\db.properties`; thêm `reload()`. `DBConnection`: thêm `reset()`.
-- `.gitignore`: thêm `dist/`.
-
-### README
-- Viết lại hướng dẫn cài đặt SQL Server từng bước (đúng thứ tự: tạo database **trước**, rồi mới chạy `setup_ket_noi.ps1`).
-- Thêm hướng dẫn xem dữ liệu trong SSMS, vị trí file dữ liệu `.mdf`/`.ldf`, bảng xử lý lỗi, lưu ý bảo mật.
