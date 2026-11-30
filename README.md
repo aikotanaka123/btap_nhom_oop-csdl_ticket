@@ -225,7 +225,6 @@ DatVeXemPhim/
 │   ├── ERD_DatVeXemPhim.png
 │   ├── ERD_DatVeXemPhim_v2.drawio  ERD mới: trang 1 ký hiệu Chen, trang 2 lược đồ quan hệ
 │   ├── anh_man_hinh.png          ảnh ghép 15 màn hình (chế độ JDBC)
-│   └── bao_cao/                  phần bổ sung báo cáo: BaoCao_BoSung.md + ảnh OOP, ảnh CSDL
 ├── src/main/resources/db.properties   cấu hình kết nối của máy mình (không commit)
 ├── src/main/java/com/nhom/datve/
 │   ├── Main.java            khởi động + tiện ích: AppConfig, CheDoChay, DBConnection, TuCauHinh,
