@@ -304,7 +304,6 @@ Bước 2–3 cần SQL Server (`app.mode=jdbc`); ở chế độ dữ liệu gi
 - `docs/ERD_DatVeXemPhim.drawio` (mở bằng https://app.diagrams.net): trang 1 ERD, trang 2 lược đồ quan hệ, trang 3 phụ thuộc hàm, trang 4 các bước chuẩn hóa.
 - `docs/ERD_DatVeXemPhim_v2.drawio`: ERD vẽ lại – trang 1 ERD ký hiệu Chen (13 thực thể, 15 liên kết), trang 2 lược đồ quan hệ 14 bảng (chân quạ).
 - `docs/anh_man_hinh.png`: ảnh ghép 15 màn hình chụp ở chế độ JDBC; ảnh riêng từng màn hình ở `docs/bao_cao/anh_oop/`.
-- `docs/bao_cao/BaoCao_BoSung.md`: phần bổ sung báo cáo – mô hình quan hệ, phụ thuộc hàm & chuẩn hóa, ảnh 14 bảng + dữ liệu, 15 truy vấn, 7 kiểm thử thủ tục/trigger (`docs/bao_cao/anh_csdl/`).
 - Mục [Quy ước CSDL](#quy-ước-csdl) bên dưới: quy ước giữa code Java và CSDL (tên bảng, `sp_DatVe`, mã lỗi).
 
 ## Quy ước CSDL
